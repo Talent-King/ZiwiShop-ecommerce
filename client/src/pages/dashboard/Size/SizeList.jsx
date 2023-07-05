@@ -6,11 +6,13 @@ import { Box, Container } from '@mui/system';
 import { Divider } from '@mui/material';
 import SizeListTable from '../../../components/size/SizeListTable';
 import { useCallback, useEffect, useState } from 'react';
- import { toast } from 'react-hot-toast';
+import { toast } from 'react-hot-toast';
 import { sizeApi } from '../../../api/sizeApi';
+import { useMounted } from '../../../hooks/use-mounted';
 
 
 function SizeList() {
+  const isMounted = useMounted()
   const [sizes, setSizes] = useState([])
 
   const getSizes = useCallback(async () => {
@@ -24,10 +26,14 @@ function SizeList() {
         { id: 'fetching', success: { style: { display: 'none' } } }
       )
         .then((response) => {
-          setSizes(response);
+          if (isMounted()) {
+            setSizes(response);
+          }
         })
         .catch((error) => {
+          if (isMounted()) {
           console.error(error);
+          }
         });
     } catch (err) {
       console.error(err);
@@ -66,7 +72,7 @@ function SizeList() {
             marginLeft: '1rem',
             marginRight: '1rem',
           }} />
-        <SizeListTable sizes={sizes}/>
+        <SizeListTable sizes={sizes} />
       </Container >
     </>
   )

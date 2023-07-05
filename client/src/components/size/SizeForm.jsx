@@ -8,8 +8,7 @@ import { sizeApi } from "../../api/sizeApi";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { useMounted } from '../../hooks/use-mounted';
-import { useState } from 'react';
-
+ 
 
 const validationSchema = Yup.object().shape({
     name: Yup.string()
