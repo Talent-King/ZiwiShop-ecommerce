@@ -27,10 +27,9 @@ const useCategory = (id) => {
 
   return category;
 };
-function CategoryList() {
+function CategoryEdit() {
   const { id } = useParams();
-  console.log("🚀 ~ file: CategoryEdit.jsx:32 ~ CategoryList ~ id:", id)
-  const category = useCategory(id);
+   const category = useCategory(id);
  
 
   if (!category) {
@@ -67,4 +66,4 @@ function CategoryList() {
   )
 }
 
-export default CategoryList
+export default CategoryEdit
